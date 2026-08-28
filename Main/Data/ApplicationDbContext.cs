@@ -1,4 +1,5 @@
-﻿using Main.Models.Entities;
+﻿using Main.models.Entities;
+using Main.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Main.Data;
@@ -7,6 +8,8 @@ public class ApplicationDbContext : DbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base (options) { }
     public DbSet<Student> Students => Set<Student>();
+    public DbSet<Subject> Subjects => Set<Subject>();  
+    public DbSet<Score> Scores => Set<Score>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,6 +23,11 @@ public class ApplicationDbContext : DbContext
 
             entity.HasIndex(s => s.FullName)
                   .HasDatabaseName("IX_Students_FullName");
+        });
+
+        modelBuilder.Entity<Score>(entity =>
+        {
+
         });
     }
 }
